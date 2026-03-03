@@ -65,7 +65,8 @@ Add the following:
 
 ### B) Ensure docker-compose.yml references env file:
 (3 times)
-Inside docker-compose.yml:  
+Inside docker-compose.yml: 
+ 
     environment:
       POSTGRES_DB: creditdb
       POSTGRES_USER: postgres
