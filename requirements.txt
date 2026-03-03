@@ -1,0 +1,9 @@
+Django==6.0.2
+djangorestframework
+psycopg2-binary
+pandas
+openpyxl
+celery
+redis
+gunicorn
+django-cors-headers

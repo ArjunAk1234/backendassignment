@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:15
+    container_name: credit_db
+    environment:
+      POSTGRES_DB: creditdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: credit_redis
+
+  web:
+    build: .
+    container_name: credit_web
+    command: >
+      sh -c " python wait_for_db.py && python manage.py migrate && python manage.py runserver 0.0.0.0:8000 "
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    environment:
+      POSTGRES_DB: creditdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST: db
+
+  celery:
+    build: .
+    container_name: credit_celery
+    command: celery -A credit_system worker --loglevel=info
+    depends_on:
+      - db
+      - redis
+    environment:
+      POSTGRES_DB: creditdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST: db
+
+volumes:
+  postgres_data:
