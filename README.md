@@ -157,25 +157,25 @@ Celery (Worker)
 
 # Project Structure
 
-credit_system/
-│
-├── credit_system/          # Django settings
-├── loans/                  # Main app
-│   ├── models.py
-│   ├── views.py
-│   ├── serializers.py
-│   ├── utils.py
-│   ├── urls.py
-│   └── migrations/
-│
-├── templates/
-│   └── index.html
-│
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-├── manage.py
-└── README.md
+    credit_system/
+    │
+    ├── credit_system/          # Django settings
+    ├── loans/                  # Main app
+    │   ├── models.py
+    │   ├── views.py
+    │   ├── serializers.py
+    │   ├── utils.py
+    │   ├── urls.py
+    │   └── migrations/
+    │
+    ├── templates/
+    │   └── index.html
+    │
+    ├── Dockerfile
+    ├── docker-compose.yml
+    ├── requirements.txt
+    ├── manage.py
+    └── README.md
 
 ---
 
